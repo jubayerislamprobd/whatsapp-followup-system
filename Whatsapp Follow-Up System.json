@@ -1,0 +1,471 @@
+{
+  "name": "Whatsapp Follow-Up System",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1AzM-p5fcXZfndssBHFgtn0Kg2F6k7xxxA020DmispuQ",
+          "mode": "list",
+          "cachedResultName": "1490 number promotion",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AzM-p5fcXZfndssBHFgtn0Kg2F6k7xxxA020DmispuQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AzM-p5fcXZfndssBHFgtn0Kg2F6k7xxxA020DmispuQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -944,
+        -96
+      ],
+      "id": "fea468a9-d201-4e0b-ae06-d401d7a353d5",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YMyKBYEpOk7CFBOy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "81493d79-ccef-4f7f-ab45-fb29c5db8042",
+              "leftValue": "={{ $json['states '] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -720,
+        -96
+      ],
+      "id": "e0045470-7525-4d65-9933-a11a9a094832",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -496,
+        -96
+      ],
+      "id": "6e859a2a-74f1-46e0-865c-df93c820cec5",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        176,
+        -240
+      ],
+      "id": "d9a5fe57-6efc-4268-b98c-9a3bdb29a94d",
+      "name": "Wait",
+      "webhookId": "2f96b929-7239-4ef5-a0c6-2302bbcb96b2"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1LjCMQRPPorRypIeh9HG9A-ZTplMAuxzA-r2J7UzzH9c",
+          "mode": "list",
+          "cachedResultName": "whatsapp promtion  agents",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LjCMQRPPorRypIeh9HG9A-ZTplMAuxzA-r2J7UzzH9c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "number",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LjCMQRPPorRypIeh9HG9A-ZTplMAuxzA-r2J7UzzH9c/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "State ": "DONE",
+            "whatsapp_number": "={{ $('Edit Fields7').item.json.whatsapp_number }}"
+          },
+          "matchingColumns": [
+            "whatsapp_number"
+          ],
+          "schema": [
+            {
+              "id": "whatsapp_number",
+              "displayName": "whatsapp_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "State ",
+              "displayName": "State ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        -16
+      ],
+      "id": "59bdded7-9c7c-44eb-8bfe-7cb7567ee935",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YMyKBYEpOk7CFBOy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wasenderapi.com/api/send-message",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "to",
+              "value": "={{ $json.whatsapp_number }}"
+            },
+            {
+              "name": "imageUrl",
+              "value": "=https://res.cloudinary.com/dwan6kou7/image/upload/v1771322973/Size_giire6.jpg"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        176
+      ],
+      "id": "c9080b5a-33ce-4bff-92f3-39b43d6da985",
+      "name": "HTTP IMAGE SEND"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1168,
+        -96
+      ],
+      "id": "84f61c3a-24ee-4a78-af31-dacf126b6694",
+      "name": "Schedule Trigger",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4746453a-ee2e-4f61-8d19-4f9d22ec896b",
+              "name": "row_number",
+              "value": "={{ $json.row_number }}",
+              "type": "number"
+            },
+            {
+              "id": "c05b6708-32f6-40c3-a603-34ede34be2b2",
+              "name": "whatsapp_number",
+              "value": "={{ $json.whatsapp_number }}",
+              "type": "string"
+            },
+            {
+              "id": "af7a0313-c28c-452e-bd91-fcaec1c69b0b",
+              "name": "State ",
+              "value": "={{ $json['State '] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        -160
+      ],
+      "id": "8b2ce258-439e-4933-853a-001eb943868c",
+      "name": "Edit Fields7"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wasenderapi.com/api/send-message",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "to",
+              "value": "={{ $json.whatsapp_number }}"
+            },
+            {
+              "name": "text",
+              "value": "gsfgsdfgsdfgsdfg"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        -240
+      ],
+      "id": "2ff2e5e7-4783-4571-aaaf-548c6cdcf8f1",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6c47d800-3753-4bdc-911a-501d0b7c0cb4",
+              "leftValue": "={{ $json['State '] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -48,
+        -160
+      ],
+      "id": "e1598ff9-bb0e-4a8e-b66d-d5717ab91e54",
+      "name": "If10"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Edit Fields7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP IMAGE SEND": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields7": {
+      "main": [
+        [
+          {
+            "node": "If10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If10": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d97842fe-e0f9-496b-98b8-f517d7f3e646",
+  "meta": {
+    "instanceId": "YOUR_API_TOKEN"
+  },
+  "nodeGroups": [],
+  "id": "TMXdQefZjhE2qBrx",
+  "tags": []
+}
